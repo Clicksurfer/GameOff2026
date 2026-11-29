@@ -13,8 +13,10 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] SfxWhoosh;
     [FormerlySerializedAs("HitWhoosh")] public AudioClip[] SfxHit;
     public AudioClip SfxPinned;
-    public AudioClip EndMatch;
-    
+    [FormerlySerializedAs("EndMatch")] public AudioClip SfxEndMatch;
+    public AudioClip SfxLose;
+    public AudioClip SfxWin;
+
     [Header("Music")]
     public AudioClip MusicBattle;
 
@@ -70,7 +72,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
         
-        if (_musicAudioSource.isPlaying || _musicAudioSource.clip == clip)
+        if (_musicAudioSource.isPlaying && _musicAudioSource.clip == clip)
         {
             Debug.LogWarning("AudioManager: Music is already playing or the same music clip is already set.");
             return;
@@ -90,6 +92,14 @@ public class AudioManager : MonoBehaviour
     {
         AudioClip hitSfx = SfxHit[Random.Range(0, SfxHit.Length)];
         PlaySfx(hitSfx, randomPitch: true);
+    }
+
+    public void StopSfx()
+    {
+        foreach (var audioSource in _sfxAudioSources)
+        {
+            audioSource.Stop();
+        }
     }
     
     public void StopMusic()

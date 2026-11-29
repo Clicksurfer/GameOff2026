@@ -22,6 +22,8 @@ public class EndgamePopupView : MonoBehaviour
     [SerializeField] private EndgameVisualsConfig _playerWinConfig;
     [SerializeField] private EndgameVisualsConfig _opponentWinConfig;
 
+    private AudioClip _audioClip;
+    
     private void Awake()
     {
         _restartButton.onClick.RemoveAllListeners();
@@ -43,6 +45,7 @@ public class EndgamePopupView : MonoBehaviour
         var restartButtonImage = _restartButton.GetComponent<Image>();
         restartButtonImage.color = new Color(restartButtonImage.color.r, restartButtonImage.color.g, restartButtonImage.color.b, 0f);
         restartButtonImage.gameObject.SetActive(false);
+        _audioClip = playerWon ? AudioManager.Instance.SfxWin : AudioManager.Instance.SfxLose;
 
         // Set these always
         _canvasGroup.alpha = 0f;
@@ -56,13 +59,14 @@ public class EndgamePopupView : MonoBehaviour
 
     private IEnumerator ShowCoroutine()
     {
-        AudioManager.Instance.PlaySfx(AudioManager.Instance.EndMatch);
+        AudioManager.Instance.PlaySfx(AudioManager.Instance.SfxEndMatch);
         AudioManager.Instance.StopMusic();
         yield return new WaitForSeconds(_delay);
         
         _canvasGroup.DOFade(1, _fadeInDuration);
         yield return new WaitForSeconds(_fadeInDuration);
-        
+        AudioManager.Instance.PlaySfx(_audioClip);
+
         _endgameSprite.gameObject.SetActive(true);
         _endgameSprite.DOFade(1, _imagesFadeInDuration);
         yield return new WaitForSeconds(_imagesFadeInDuration);
@@ -79,6 +83,8 @@ public class EndgamePopupView : MonoBehaviour
 
     private void RestartGame()
     {
+        AudioManager.Instance.StopSfx();
+        AudioManager.Instance.StopMusic();
         SceneManager.LoadScene(0);
     }
 }
