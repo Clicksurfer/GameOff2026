@@ -2,6 +2,7 @@ using System.Collections;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class EndgamePopupView : MonoBehaviour
@@ -10,15 +11,23 @@ public class EndgamePopupView : MonoBehaviour
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private Image _endgameSprite;
     [SerializeField] private TMP_Text _text;
+    [SerializeField] private Button _restartButton;
 
     [Header("Config")]
     [SerializeField] private float _delay = 1f;
     [SerializeField] private float _fadeInDuration = .6f;
     [SerializeField] private float _imagesFadeInDuration = .5f;
     [SerializeField] private float _textFadeInDuration = .5f;
+    [SerializeField] private float _delayBeforeRestartButton = 2f;
     [SerializeField] private EndgameVisualsConfig _playerWinConfig;
     [SerializeField] private EndgameVisualsConfig _opponentWinConfig;
-    
+
+    private void Awake()
+    {
+        _restartButton.onClick.RemoveAllListeners();
+        _restartButton.onClick.AddListener(RestartGame);
+    }
+
     public void Show(bool playerWon)
     {
         SetValues(playerWon);
@@ -31,7 +40,10 @@ public class EndgamePopupView : MonoBehaviour
         EndgameVisualsConfig config = playerWon ? _playerWinConfig : _opponentWinConfig;
         _endgameSprite.sprite = config.EndgameSprite;
         _text.text = config.Text;
-        
+        var restartButtonImage = _restartButton.GetComponent<Image>();
+        restartButtonImage.color = new Color(restartButtonImage.color.r, restartButtonImage.color.g, restartButtonImage.color.b, 0f);
+        restartButtonImage.gameObject.SetActive(false);
+
         // Set these always
         _canvasGroup.alpha = 0f;
         _endgameSprite.gameObject.SetActive(false);
@@ -55,5 +67,16 @@ public class EndgamePopupView : MonoBehaviour
         
         _text.gameObject.SetActive(true);
         _text.DOFade(1, _textFadeInDuration);
+
+        yield return new WaitForSeconds(_delayBeforeRestartButton);
+        
+        var restartButtonImage = _restartButton.GetComponent<Image>();
+        restartButtonImage.gameObject.SetActive(true);
+        restartButtonImage.DOFade(1, _textFadeInDuration);
+    }
+
+    private void RestartGame()
+    {
+        SceneManager.LoadScene(0);
     }
 }
