@@ -64,7 +64,8 @@ public class StartMatchView : MonoBehaviour, IGameStateProgressor
         
         // At this point in time - we can tell the game to start proper
         _updateGameStateCallback?.Invoke(GameState.Playing);
-        
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.MusicBattle);
+
         _startMatchText.DOFade(0f, _startMatchDelayFadeDuration).SetUpdate(true);
         yield return new WaitForSecondsRealtime(_startMatchDelayFadeDuration);
     }

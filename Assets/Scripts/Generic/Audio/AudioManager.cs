@@ -10,7 +10,9 @@ public class AudioManager : MonoBehaviour
     [Header("Sound effects")]
     public AudioClip SfxTimerTick;
     public AudioClip SfxMatchStart;
-    
+    [Header("Music")]
+    public AudioClip MusicBattle;
+
     [Header("References")]
     [SerializeField] private AudioSource[] _sfxAudioSources;
     [SerializeField] private AudioSource _musicAudioSource;
@@ -48,6 +50,24 @@ public class AudioManager : MonoBehaviour
         audioSource.volume = volume;
         audioSource.pitch = pitch;
         audioSource.Play();
+    }
+    
+    public void PlayMusic(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            Debug.LogError("AudioManager: PlayMusic called with null audioClip.");
+            return;
+        }
+        
+        if (_musicAudioSource.isPlaying || _musicAudioSource.clip == clip)
+        {
+            Debug.LogWarning("AudioManager: Music is already playing or the same music clip is already set.");
+            return;
+        }
+        
+        _musicAudioSource.clip = clip;
+        _musicAudioSource.Play();
     }
 
     private AudioSource GetAvailableAudioSource(AudioClip clip, params AudioSource[] audioSources)

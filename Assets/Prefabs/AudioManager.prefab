@@ -46,7 +46,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -176,6 +176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SfxTimerTick: {fileID: 8300000, guid: 7fcac24e8aa9c9544b3ce6462da1c856, type: 3}
   SfxMatchStart: {fileID: 8300000, guid: 7cc1b78f117a354448804b81e0003dbc, type: 3}
+  MusicBattle: {fileID: 8300000, guid: 780196bf25c9c7449969c4843ab09f82, type: 3}
   _sfxAudioSources:
   - {fileID: 8172453379384445491}
   - {fileID: 9146967523496029499}
