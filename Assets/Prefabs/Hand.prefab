@@ -148,6 +148,7 @@ MonoBehaviour:
   _thumbTipVelocityTracker: {fileID: 2174664599689966892}
   _directionGiver: {fileID: 7391914040865506645}
   _thumbMover: {fileID: 9003705771131997522}
+  _trail: {fileID: 8721512836235800699}
   _animator: {fileID: 2203757078906881070}
   _triggerStartPinning: PinningStart
   _triggerStartPinned: PinnedStart

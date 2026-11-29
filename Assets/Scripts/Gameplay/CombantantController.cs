@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+
 public class CombantantController : MonoBehaviour
 {
     public event Action<CombatantType> OnInitialized;
@@ -12,7 +13,8 @@ public class CombantantController : MonoBehaviour
     [SerializeField] private ThumbTipVelocityTracker _thumbTipVelocityTracker;
     [SerializeField] private DirectionGiver _directionGiver;
     [SerializeField] private ThumbMover _thumbMover;
-    
+    [SerializeField] private GameObject _trail;
+
     [Header("Animations")]
     [SerializeField] private Animator _animator;
     [SerializeField] private string _triggerStartPinning = "StartPinning";
@@ -70,6 +72,7 @@ public class CombantantController : MonoBehaviour
     public void SetAsPinning()
     {
         ThumbState = ThumbState.Pinning;
+        _trail.SetActive(false);
         _animator.enabled = true;
         _animator.SetTrigger(_triggerStartPinning);
     }
@@ -81,6 +84,7 @@ public class CombantantController : MonoBehaviour
     {
         _combatantState = CombatantState.Pinned;
         _animator.enabled = true;
+        _trail.SetActive(false);
         _thumbMover.SetEnabled(false);
         _animator.SetTrigger(_triggerStartPinned);
     }
@@ -95,6 +99,7 @@ public class CombantantController : MonoBehaviour
         StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
         {
             _thumbMover.SetEnabled(true);
+            _trail.SetActive(true);
             _animator.enabled = false;
             
             if (_combatantState == CombatantState.Pinned)
@@ -114,6 +119,7 @@ public class CombantantController : MonoBehaviour
         StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
         {
             _animator.enabled = false;
+            _trail.SetActive(true);
             _thumbMover.SetEnabled(true);
 
             if (ThumbState == ThumbState.Pinning)

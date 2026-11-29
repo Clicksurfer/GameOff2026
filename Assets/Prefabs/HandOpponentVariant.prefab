@@ -326,6 +326,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5251775819495127339, guid: d3d7f410d3c707c429ebe8d6f43bad4d, type: 3}
+      propertyPath: _trail
+      value: 
+      objectReference: {fileID: 8033629105179728341}
+    - target: {fileID: 5251775819495127339, guid: d3d7f410d3c707c429ebe8d6f43bad4d, type: 3}
       propertyPath: _animator
       value: 
       objectReference: {fileID: 6859165568135206329}
