@@ -8,6 +8,7 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
     [SerializeField] private CombantantController _opponentCombatant;
     [SerializeField] private CollisionDetector[] _collisionDetectors;
     [SerializeField] private GameStateManager _gameStateManager;
+    [SerializeField] private GamePopupManager _gamePopupManager;
 
     [Header("Config")]
     [SerializeField] private float _startHp = 100f;
@@ -113,6 +114,9 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
         
         // Tell the target they are being pinned
         target.SetAsPinned();
+        
+        // Show pin popup
+        _gamePopupManager.ShowPinned();
     }
 
     private void HandleCombatantDied(CombatantType combatantType)

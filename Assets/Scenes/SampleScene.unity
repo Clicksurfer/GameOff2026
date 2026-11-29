@@ -2775,6 +2775,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1940965879}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2076154161 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5189584044356738543, guid: 7c28c7ac39ec20c46adf00c72876ad73, type: 3}
+  m_PrefabInstance: {fileID: 8971478536591273079}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbc9dee8b5ef0f4b80bf190650818ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2101727645
 GameObject:
   m_ObjectHideFlags: 0
@@ -3045,6 +3056,10 @@ PrefabInstance:
       propertyPath: _playerCombatant
       value: 
       objectReference: {fileID: 1891441958}
+    - target: {fileID: 3651917709654290408, guid: 531ee663e7a78c24abdbf6adfc1bb92d, type: 3}
+      propertyPath: _gamePopupManager
+      value: 
+      objectReference: {fileID: 2076154161}
     - target: {fileID: 3651917709654290408, guid: 531ee663e7a78c24abdbf6adfc1bb92d, type: 3}
       propertyPath: _opponentCombatant
       value: 
