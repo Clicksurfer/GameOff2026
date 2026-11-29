@@ -150,11 +150,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _canvasGroup: {fileID: 7926179982257686259}
   _text: {fileID: 1549133467838529690}
-  _tweenDuration: 0.5
-  _tweenEase: 27
-  _stayOnScreenDuration: 1
-  _fadeOutDuration: 0.5
-  _fadeOutEndPositionOffset: {x: 0, y: 100}
+  _tweenDuration: 0.4
+  _tweenEase: 10
+  _stayOnScreenDuration: 0.2
+  _fadeOutDuration: 0.25
+  _fadeOutEndPositionOffset: {x: 0, y: 400}
 --- !u!225 &7926179982257686259
 CanvasGroup:
   m_ObjectHideFlags: 0
