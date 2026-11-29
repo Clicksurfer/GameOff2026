@@ -53,7 +53,6 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
         {
             detector.OnCollisionEntered += HandleCollision;
             detector.OnCollisionOngoing += HandleOngoingCollision;
-            detector.OnCollisionExited += HandleCollisionExit;
         }
         
         _playerCombatant.OnDied += HandleCombatantDied;
@@ -93,25 +92,21 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
         
         _collisionHandler.HandleOngoingCollision();
     }
-    
-    private void HandleCollisionExit(Collision collision)
-    {
-        CreateCollisionHandlerIfNeeded();
-        
-        _collisionHandler.HandleCollisionExit();
-    }
-    
+
     private void CreateCollisionHandlerIfNeeded()
     {
         if (_collisionHandler == null)
         {
-            _collisionHandler = new ThumbCollisionHandler(_playerCombatant, _opponentCombatant, HandlePinStarted, HandlePinEscaped,_collisionDamage, _pinDamage);
+            _collisionHandler = new ThumbCollisionHandler(_playerCombatant, _opponentCombatant, HandlePinStarted,_collisionDamage, _pinDamage);
         }
     }
 
     private void HandlePinStarted(CombantantController pinner, CombantantController target)
     {
+        // Set up listeners for end of pin
         _pinningCombatant = pinner;
+        _pinningCombatant.OnThumbStateChanged += OnPinnerThumbStateChanged;
+        target.OnThumbStateChanged += OnTargetThumbStateChanged;
             
         // Tell the pinner they began a pin
         pinner.SetAsPinning();
@@ -121,6 +116,30 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
         
         // Show pin popup
         _gamePopupManager.ShowPinned();
+    }
+    
+    private void OnPinnerThumbStateChanged(ThumbState newState)
+    {
+        if (newState != ThumbState.Pinning)
+        {
+            // The pinner is no longer pinning, so we need to stop the pin
+            _pinningCombatant.OnThumbStateChanged -= OnPinnerThumbStateChanged;
+            _opponentCombatant.OnThumbStateChanged -= OnTargetThumbStateChanged;
+            _pinningCombatant = null;
+            HandlePinOver(_pinningCombatant, _opponentCombatant);
+        }
+    }
+    
+    private void OnTargetThumbStateChanged(ThumbState newState)
+    {
+        if (newState == ThumbState.Blocking)
+        {
+            // The target is no longer pinned, so we need to stop the pin
+            _pinningCombatant.OnThumbStateChanged -= OnPinnerThumbStateChanged;
+            _opponentCombatant.OnThumbStateChanged -= OnTargetThumbStateChanged;
+            _pinningCombatant = null;
+            HandlePinOver(_pinningCombatant, _opponentCombatant);
+        }
     }
 
     private void HandleCombatantDied(CombatantType combatantType)
@@ -135,7 +154,7 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
         }
     }
 
-    private void HandlePinEscaped(CombantantController pinner, CombantantController target)
+    private void HandlePinOver(CombantantController pinner, CombantantController target)
     {
         target.StopGettingPinned();
         pinner.SetAsNoLongerPinning();

@@ -11,15 +11,13 @@ public class ThumbCollisionHandler
     private float _clashingDamage;
     private float _pinDamage;
     private event Action <CombantantController, CombantantController> _onPinStarted;
-    private event Action <CombantantController, CombantantController> _onPinStopped;
-    public ThumbCollisionHandler(CombantantController c1, CombantantController c2, Action<CombantantController, CombantantController> onPinStarted, Action<CombantantController, CombantantController> onPinStopped, float clashingDamage = 1f, float pinDamage = 5f)
+    public ThumbCollisionHandler(CombantantController c1, CombantantController c2, Action<CombantantController, CombantantController> onPinStarted, float clashingDamage = 1f, float pinDamage = 5f)
     {
         _combatantOne = c1;
         _combatantTwo = c2;
         _clashingDamage = clashingDamage;
         _pinDamage = pinDamage;
         _onPinStarted = onPinStarted;
-        _onPinStopped = onPinStopped;
     }
 
     public void HandleCollisionStart()
@@ -35,13 +33,6 @@ public class ThumbCollisionHandler
         // For ONGOING collisions, we're only looking at ongoing pin damage.
         TryPin(_combatantOne, _combatantTwo);
         TryPin(_combatantTwo, _combatantOne);
-    }
-    
-    public void HandleCollisionExit()
-    {
-        // Try to stop pin if it's happening
-        TryStopPin(_combatantOne, _combatantTwo);
-        TryStopPin(_combatantTwo, _combatantOne);
     }
 
     private bool TrySwipe(CombantantController potentialAttacker, CombantantController target)
@@ -99,21 +90,5 @@ public class ThumbCollisionHandler
         target.TakeDamage(_pinDamage);
         Debug.Log(potentialPinner.name + " pinning " + target.name + " for " + _pinDamage + " damage!");
         return true;
-    }
-    
-    private bool TryStopPin(CombantantController potentialPinner, CombantantController target)
-    {
-        // If the pinner is no longer pinning, we need to stop the pin.
-        if (potentialPinner.ThumbState == ThumbState.Pinning && potentialPinner.GetCombatantState() == CombatantState.Normal)
-        {
-            if (target.GetCombatantState() == CombatantState.Pinned)
-            {
-                _onPinStopped?.Invoke(potentialPinner, target);
-                Debug.Log(potentialPinner.name + " stopped pinning " + target.name);
-                return true;
-            }
-        }
-
-        return false;
     }
 }
