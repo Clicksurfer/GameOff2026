@@ -47,7 +47,7 @@ public class ThumbCollisionHandler
     private bool TrySwipe(CombantantController potentialAttacker, CombantantController target)
     {
         // First, establish the player intends to swipe and also can swipe.
-        if (potentialAttacker.GetThumbState() != ThumbState.Swiping)
+        if (potentialAttacker.ThumbState != ThumbState.Swiping)
         {
             return false;
         }
@@ -58,7 +58,7 @@ public class ThumbCollisionHandler
         }
         
         // Next, establish the opponent is swipable
-        if (target.GetThumbState() == ThumbState.Pinning || target.GetThumbState() == ThumbState.TryingToPin)
+        if (target.ThumbState == ThumbState.Pinning || target.ThumbState == ThumbState.TryingToPin)
         {
             return false;
         }
@@ -72,7 +72,7 @@ public class ThumbCollisionHandler
     private bool TryPin(CombantantController potentialPinner, CombantantController target)
     {
         // First, establish the player intends to pin and also can pin.
-        if (potentialPinner.GetThumbState() != ThumbState.Pinning && potentialPinner.GetThumbState() != ThumbState.TryingToPin)
+        if (potentialPinner.ThumbState != ThumbState.Pinning && potentialPinner.ThumbState != ThumbState.TryingToPin)
         {
             return false;
         }
@@ -83,14 +83,14 @@ public class ThumbCollisionHandler
         }
         
         // Next, establish the opponent is pinnable
-        if (target.GetThumbState() == ThumbState.Blocking)
+        if (target.ThumbState == ThumbState.Blocking)
         {
             return false;
         }
         
         // Pinning possible
         // First - if this is the first frame of pinning, we need to notify the game that a pin has started.
-        if (potentialPinner.GetThumbState() == ThumbState.TryingToPin)
+        if (potentialPinner.ThumbState == ThumbState.TryingToPin)
         {
             _onPinStarted?.Invoke(potentialPinner, target);
         }
@@ -104,7 +104,7 @@ public class ThumbCollisionHandler
     private bool TryStopPin(CombantantController potentialPinner, CombantantController target)
     {
         // If the pinner is no longer pinning, we need to stop the pin.
-        if (potentialPinner.GetThumbState() == ThumbState.Pinning && potentialPinner.GetCombatantState() == CombatantState.Normal)
+        if (potentialPinner.ThumbState == ThumbState.Pinning && potentialPinner.GetCombatantState() == CombatantState.Normal)
         {
             if (target.GetCombatantState() == CombatantState.Pinned)
             {

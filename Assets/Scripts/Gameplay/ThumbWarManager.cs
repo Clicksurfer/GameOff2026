@@ -21,6 +21,8 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
     private Action<GameState> _startCountdownCallback;
     private Action<GameState> _endMatchCallback;
 
+    private CombantantController _pinningCombatant = null;
+
     private void Start()
     {
         PauseTime();
@@ -109,6 +111,8 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
 
     private void HandlePinStarted(CombantantController pinner, CombantantController target)
     {
+        _pinningCombatant = pinner;
+            
         // Tell the pinner they began a pin
         pinner.SetAsPinning();
         

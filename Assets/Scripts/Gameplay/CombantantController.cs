@@ -6,6 +6,7 @@ public class CombantantController : MonoBehaviour
 {
     public event Action<CombatantType> OnInitialized;
     public event Action<CombatantType> OnDied;
+    public event Action<ThumbState> OnThumbStateChanged;
     
     [SerializeField] private HealthBarView _healthBarView;
     [SerializeField] private ThumbTipVelocityTracker _thumbTipVelocityTracker;
@@ -36,12 +37,12 @@ public class CombantantController : MonoBehaviour
     private void FixedUpdate()
     {
         // We determine the intention of the thumb based on the direction giver
-        var previousThumbState = _thumbState;
-        _thumbState = GetThumbState(_directionGiver.GetDirectionalVector());
+        var previousThumbState = ThumbState;
+        ThumbState = GetThumbState(_directionGiver.GetDirectionalVector());
 
-        if (previousThumbState != _thumbState)
+        if (previousThumbState != ThumbState)
         {
-            Debug.Log($"Player {_combatantType}: Thumb state changed from {previousThumbState} to {_thumbState}");
+            Debug.Log($"Player {_combatantType}: Thumb state changed from {previousThumbState} to {ThumbState}");
         }
         
         HandlePinAttempting();
@@ -68,7 +69,7 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void SetAsPinning()
     {
-        _thumbState = ThumbState.Pinning;
+        ThumbState = ThumbState.Pinning;
         _animator.enabled = true;
         _animator.SetTrigger(_triggerStartPinning);
     }
@@ -115,16 +116,16 @@ public class CombantantController : MonoBehaviour
             _animator.enabled = false;
             _thumbMover.SetEnabled(true);
 
-            if (_thumbState == ThumbState.Pinning)
+            if (ThumbState == ThumbState.Pinning)
             {
-                _thumbState = ThumbState.TryingToPin;
+                ThumbState = ThumbState.TryingToPin;
             }
         }));
     }
 
     private void HandlePinAttempting()
     {
-        if (_combatantState == CombatantState.Normal && _thumbState == ThumbState.TryingToPin)
+        if (_combatantState == CombatantState.Normal && ThumbState == ThumbState.TryingToPin)
         {
             // Damage player for the straing of trying to pin while they can't
             float damage = _cantPinDamagePerSecond * Time.fixedDeltaTime;
@@ -198,7 +199,7 @@ public class CombantantController : MonoBehaviour
         
         if (forcefulVector && VectorUtilities.AreVectorsRoughlyInTheSameDirection(thumbVector, Vector2.up))
         {
-            if (_thumbState == ThumbState.Pinning)
+            if (ThumbState == ThumbState.Pinning)
             {
                 // Ongoing pin
                 return ThumbState.Pinning;
@@ -210,9 +211,17 @@ public class CombantantController : MonoBehaviour
         return ThumbState.Swiping;
     }
 
-    public ThumbState GetThumbState()
+    public ThumbState ThumbState
     {
-        return _thumbState;
+        get => _thumbState;
+        set
+        {
+            if (_thumbState != value)
+            {
+                _thumbState = value;
+                OnThumbStateChanged?.Invoke(_thumbState);
+            }
+        }
     }
     
     public CombatantState GetCombatantState()
