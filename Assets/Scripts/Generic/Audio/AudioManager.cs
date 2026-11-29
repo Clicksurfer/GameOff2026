@@ -12,6 +12,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip SfxMatchStart;
     public AudioClip[] SfxWhoosh;
     [FormerlySerializedAs("HitWhoosh")] public AudioClip[] SfxHit;
+    public AudioClip SfxPinned;
     
     [Header("Music")]
     public AudioClip MusicBattle;

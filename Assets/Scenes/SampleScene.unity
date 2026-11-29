@@ -3036,6 +3036,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5766735970128404539, guid: 07796757815b4a7429f4368373ca9046, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7793062259439128539, guid: 07796757815b4a7429f4368373ca9046, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

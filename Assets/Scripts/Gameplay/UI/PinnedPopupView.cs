@@ -48,6 +48,7 @@ public class PinnedPopupView : MonoBehaviour
         
         // Show up + Wait
         _text.transform.DOScale(1f, _tweenDuration).SetEase(_tweenEase);
+        AudioManager.Instance.PlaySfx(AudioManager.Instance.SfxPinned);
         yield return new WaitForSeconds(_tweenDuration + _stayOnScreenDuration);
         
         // Fade out
