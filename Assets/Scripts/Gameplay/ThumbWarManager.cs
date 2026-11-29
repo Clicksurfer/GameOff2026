@@ -120,25 +120,27 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
     
     private void OnPinnerThumbStateChanged(ThumbState newState)
     {
-        if (newState != ThumbState.Pinning)
+        if (newState != ThumbState.Pinning && _pinningCombatant != null)
         {
             // The pinner is no longer pinning, so we need to stop the pin
             _pinningCombatant.OnThumbStateChanged -= OnPinnerThumbStateChanged;
-            _opponentCombatant.OnThumbStateChanged -= OnTargetThumbStateChanged;
+            var target = _pinningCombatant == _playerCombatant ? _opponentCombatant : _playerCombatant;
+            target.OnThumbStateChanged -= OnTargetThumbStateChanged;
+            HandlePinOver(_pinningCombatant, target);
             _pinningCombatant = null;
-            HandlePinOver(_pinningCombatant, _opponentCombatant);
         }
     }
     
     private void OnTargetThumbStateChanged(ThumbState newState)
     {
-        if (newState == ThumbState.Blocking)
+        if (newState == ThumbState.Blocking && _pinningCombatant != null)
         {
             // The target is no longer pinned, so we need to stop the pin
             _pinningCombatant.OnThumbStateChanged -= OnPinnerThumbStateChanged;
             _opponentCombatant.OnThumbStateChanged -= OnTargetThumbStateChanged;
+            var target = _pinningCombatant == _playerCombatant ? _opponentCombatant : _playerCombatant;
+            HandlePinOver(_pinningCombatant, target);
             _pinningCombatant = null;
-            HandlePinOver(_pinningCombatant, _opponentCombatant);
         }
     }
 
