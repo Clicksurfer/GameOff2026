@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -10,6 +9,8 @@ public class AudioManager : MonoBehaviour
     [Header("Sound effects")]
     public AudioClip SfxTimerTick;
     public AudioClip SfxMatchStart;
+    public AudioClip[] SfxWhoosh;
+    
     [Header("Music")]
     public AudioClip MusicBattle;
 
@@ -68,6 +69,12 @@ public class AudioManager : MonoBehaviour
         
         _musicAudioSource.clip = clip;
         _musicAudioSource.Play();
+    }
+    
+    public void PlayWhooshSound()
+    {
+        AudioClip whooshSfx = SfxWhoosh[Random.Range(0, SfxWhoosh.Length)];
+        PlaySfx(whooshSfx);
     }
 
     private AudioSource GetAvailableAudioSource(AudioClip clip, params AudioSource[] audioSources)

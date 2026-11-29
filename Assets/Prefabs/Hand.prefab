@@ -145,7 +145,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _healthBarView: {fileID: 0}
-  _thumbTipVelocityTracker: {fileID: 2174664599689966892}
   _directionGiver: {fileID: 7391914040865506645}
   _thumbMover: {fileID: 9003705771131997522}
   _trail: {fileID: 8721512836235800699}
@@ -167,6 +166,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _thumbTipTransform: {fileID: 877711540803621493}
   _thumbTipPosHistorySize: 5
+  _whooshBuffer: 5
+  _whooshVelocityThreshold: 12
 --- !u!1 &7410718315056553025
 GameObject:
   m_ObjectHideFlags: 0

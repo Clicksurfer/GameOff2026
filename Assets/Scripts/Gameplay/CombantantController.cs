@@ -10,7 +10,6 @@ public class CombantantController : MonoBehaviour
     public event Action<ThumbState> OnThumbStateChanged;
     
     [SerializeField] private HealthBarView _healthBarView;
-    [SerializeField] private ThumbTipVelocityTracker _thumbTipVelocityTracker;
     [SerializeField] private DirectionGiver _directionGiver;
     [SerializeField] private ThumbMover _thumbMover;
     [SerializeField] private GameObject _trail;
@@ -182,11 +181,9 @@ public class CombantantController : MonoBehaviour
 
     public Vector2 GetThumbVector()
     {
-        // Thumb vector is determined partially by where the thumb's actually been, and what the combatant intends to do.
-        Vector2 thumbTipVelocity = _thumbTipVelocityTracker.GetThumbTipVelocity();
         Vector2 intendedDirection = _directionGiver.GetDirectionalVector();
-        Vector2 combinedVector = intendedDirection;//(thumbTipVelocity + intendedDirection) / 2f;
-        return combinedVector;//(thumbTipVelocity + intendedDirection) / 2f;
+        Vector2 combinedVector = intendedDirection;
+        return combinedVector;
     }
     
     private ThumbState GetThumbState(Vector2 thumbVector)

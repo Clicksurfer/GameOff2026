@@ -5,8 +5,11 @@ public class ThumbTipVelocityTracker : MonoBehaviour
 {
     [SerializeField] private Transform _thumbTipTransform;
     [SerializeField] private int _thumbTipPosHistorySize = 5;
+    [SerializeField] private int _whooshBuffer = 15; // In frames
+    [SerializeField] private float _whooshVelocityThreshold = 1.0f;
 
     private Queue<Vector3> _thumbTipPosHistory = new Queue<Vector3>();
+    private int _framesUntilWhoosh = 0;
 
     private void FixedUpdate()
     {
@@ -34,5 +37,22 @@ public class ThumbTipVelocityTracker : MonoBehaviour
             _thumbTipPosHistory.Dequeue();
         }
         _thumbTipPosHistory.Enqueue(_thumbTipTransform.position);
+        PlayWhooshIfNeeded(GetThumbTipVelocity().magnitude);
+    }
+
+    private void PlayWhooshIfNeeded(float velocityMagnitude)
+    {
+        if (_framesUntilWhoosh > 0)
+        {
+            _framesUntilWhoosh--;
+            return;
+        }
+        
+        if (velocityMagnitude > _whooshVelocityThreshold)
+        {
+            AudioManager.Instance.PlayWhooshSound();
+            _framesUntilWhoosh = _whooshBuffer;
+        }
+        
     }
 }
