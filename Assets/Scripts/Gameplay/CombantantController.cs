@@ -231,4 +231,9 @@ public class CombantantController : MonoBehaviour
     {
         return _combatantState;
     }
+
+    public void StopMovement()
+    {
+        _thumbMover.SetEnabled(false);
+    }
 }

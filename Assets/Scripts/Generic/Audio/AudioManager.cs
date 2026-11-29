@@ -13,6 +13,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] SfxWhoosh;
     [FormerlySerializedAs("HitWhoosh")] public AudioClip[] SfxHit;
     public AudioClip SfxPinned;
+    public AudioClip EndMatch;
     
     [Header("Music")]
     public AudioClip MusicBattle;
@@ -89,6 +90,11 @@ public class AudioManager : MonoBehaviour
     {
         AudioClip hitSfx = SfxHit[Random.Range(0, SfxHit.Length)];
         PlaySfx(hitSfx, randomPitch: true);
+    }
+    
+    public void StopMusic()
+    {
+        _musicAudioSource.Stop();
     }
 
     private AudioSource GetAvailableAudioSource(AudioClip clip, params AudioSource[] audioSources)

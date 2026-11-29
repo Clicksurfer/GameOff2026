@@ -185,6 +185,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a42a8efeb1916f14cbb422ce4c2532c8, type: 3}
   - {fileID: 8300000, guid: f7626f7c1813d1048940276822bcefce, type: 3}
   SfxPinned: {fileID: 8300000, guid: 06ba4e6a623550a43ae5525b646ab0c4, type: 3}
+  EndMatch: {fileID: 8300000, guid: 6bc1fb52981b8834a8a86986a991fe64, type: 3}
   MusicBattle: {fileID: 8300000, guid: 780196bf25c9c7449969c4843ab09f82, type: 3}
   _sfxAudioSources:
   - {fileID: 8172453379384445491}

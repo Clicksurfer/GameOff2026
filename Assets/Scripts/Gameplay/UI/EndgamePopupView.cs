@@ -56,6 +56,8 @@ public class EndgamePopupView : MonoBehaviour
 
     private IEnumerator ShowCoroutine()
     {
+        AudioManager.Instance.PlaySfx(AudioManager.Instance.EndMatch);
+        AudioManager.Instance.StopMusic();
         yield return new WaitForSeconds(_delay);
         
         _canvasGroup.DOFade(1, _fadeInDuration);

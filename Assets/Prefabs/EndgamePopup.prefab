@@ -132,10 +132,11 @@ MonoBehaviour:
   _endgameSprite: {fileID: 2237521069081335997}
   _text: {fileID: 5628253460185827491}
   _restartButton: {fileID: 8256058544218668986}
-  _delay: 1
+  _delay: 2
   _fadeInDuration: 0.6
   _imagesFadeInDuration: 0.5
   _textFadeInDuration: 0.5
+  _delayBeforeRestartButton: 2
   _playerWinConfig:
     _endgameSprite: {fileID: 21300000, guid: 2886eb36aafcfca40b1624bc561236e1, type: 3}
     _text: One~ Two~ Three~ Four~<br>I declare myself <b>the winner</b>!

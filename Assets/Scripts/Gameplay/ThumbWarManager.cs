@@ -183,12 +183,20 @@ public class ThumbWarManager : MonoBehaviour, IGameStateProgressor
 
     private void TellGameStateManagerMatchIsWon()
     {
+        StopFighers();
         _endMatchCallback?.Invoke(GameState.GameWon);
     }
     
     private void TellGameStateManagerMatchIsLost()
     {
+        StopFighers();
         _endMatchCallback?.Invoke(GameState.GameLost);
+    }
+
+    private void StopFighers()
+    {
+        _playerCombatant.StopMovement();
+        _opponentCombatant.StopMovement();
     }
 
     #endregion
