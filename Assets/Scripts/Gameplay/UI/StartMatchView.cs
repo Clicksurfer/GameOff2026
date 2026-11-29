@@ -59,6 +59,7 @@ public class StartMatchView : MonoBehaviour, IGameStateProgressor
         _startMatchText.transform.DOPunchScale(_startMatchTextPunchScale, _startMatchTextPunchDuration,
             _startMatchTextPunchVibrato,
             _startMatchTextPunchElasticity).SetUpdate(true);
+        AudioManager.Instance.PlaySfx(AudioManager.Instance.SfxMatchStart);
         yield return new WaitForSecondsRealtime(_startMatchDelayUntilFadeStarts);
         
         // At this point in time - we can tell the game to start proper
@@ -78,6 +79,7 @@ public class StartMatchView : MonoBehaviour, IGameStateProgressor
             _countdownText.text = i.ToString();
             _countdownText.transform.DOPunchScale(_countdownTextPunchScale, punchDuration, _countdownTextPunchVibrato,
                 _countdownTextPunchElasticity).SetUpdate(true);
+            AudioManager.Instance.PlaySfx(AudioManager.Instance.SfxTimerTick);
             yield return new WaitForSecondsRealtime(_countdownSpeedPerNumber);
         }
         _countdownText.gameObject.SetActive(false);
