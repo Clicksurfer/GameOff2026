@@ -8,8 +8,7 @@ public class EndgamePopupView : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private CanvasGroup _canvasGroup;
-    [SerializeField] private Image _playerImage;
-    [SerializeField] private Image _opponentImage;
+    [SerializeField] private Image _endgameSprite;
     [SerializeField] private TMP_Text _text;
 
     [Header("Config")]
@@ -30,16 +29,14 @@ public class EndgamePopupView : MonoBehaviour
     {
         // Set visual states based on winner
         EndgameVisualsConfig config = playerWon ? _playerWinConfig : _opponentWinConfig;
-        _playerImage.sprite = config.PlayerSprite;
-        _opponentImage.sprite = config.OpponentSprite;
+        _endgameSprite.sprite = config.EndgameSprite;
         _text.text = config.Text;
         
         // Set these always
         _canvasGroup.alpha = 0f;
-        _playerImage.gameObject.SetActive(false);
-        _playerImage.color = new Color(_playerImage.color.r, _playerImage.color.g, _playerImage.color.b, 0f);
-        _opponentImage.gameObject.SetActive(false);
-        _opponentImage.color = new Color(_opponentImage.color.r, _opponentImage.color.g, _opponentImage.color.b, 0f);
+        _endgameSprite.gameObject.SetActive(false);
+        _endgameSprite.color = new Color(_endgameSprite.color.r, _endgameSprite.color.g, _endgameSprite.color.b, 0f);
+
         _text.gameObject.SetActive(false);
         _text.color = new Color(_text.color.r, _text.color.g, _text.color.b, 0f);
         gameObject.SetActive(true);
@@ -52,10 +49,8 @@ public class EndgamePopupView : MonoBehaviour
         _canvasGroup.DOFade(1, _fadeInDuration);
         yield return new WaitForSeconds(_fadeInDuration);
         
-        _playerImage.gameObject.SetActive(true);
-        _opponentImage.gameObject.SetActive(true);
-        _playerImage.DOFade(1, _imagesFadeInDuration);
-        _opponentImage.DOFade(1, _imagesFadeInDuration);
+        _endgameSprite.gameObject.SetActive(true);
+        _endgameSprite.DOFade(1, _imagesFadeInDuration);
         yield return new WaitForSeconds(_imagesFadeInDuration);
         
         _text.gameObject.SetActive(true);
