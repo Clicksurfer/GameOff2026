@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class CombantantController : MonoBehaviour
@@ -11,6 +12,12 @@ public class CombantantController : MonoBehaviour
     [SerializeField] private DirectionGiver _directionGiver;
     [SerializeField] private ThumbMover _thumbMover;
     
+    [Header("Animations")]
+    [SerializeField] private Animator _animator;
+    [SerializeField] private string _triggerStartPinning = "StartPinning";
+    [SerializeField] private string _triggerStartPinned = "StartPinned";
+    [SerializeField] private string _triggerEndPinning = "EndPin";
+    
     // Initialization data
     private CombatantType _combatantType;
     private float _maxHealth;
@@ -20,6 +27,11 @@ public class CombantantController : MonoBehaviour
     private CombatantState _combatantState;
     private float _currentHealth;
     private ThumbState _thumbState;
+
+    private void Start()
+    {
+        _animator.enabled = false;
+    }
 
     private void FixedUpdate()
     {
@@ -57,6 +69,8 @@ public class CombantantController : MonoBehaviour
     public void SetAsPinning()
     {
         _thumbState = ThumbState.Pinning;
+        _animator.enabled = true;
+        _animator.SetTrigger(_triggerStartPinning);
     }
     
     /// <summary>
@@ -65,7 +79,9 @@ public class CombantantController : MonoBehaviour
     public void SetAsPinned()
     {
         _combatantState = CombatantState.Pinned;
-        _thumbMover.SetEnabled(true);
+        _animator.enabled = true;
+        _thumbMover.SetEnabled(false);
+        _animator.SetTrigger(_triggerStartPinned);
     }
     
     /// <summary>
@@ -73,8 +89,18 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void StopGettingPinned()
     {
-        _combatantState = CombatantState.Pinned;
         _thumbMover.SetEnabled(false);
+
+        StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
+        {
+            _thumbMover.SetEnabled(true);
+            _animator.enabled = false;
+            
+            if (_combatantState == CombatantState.Pinned)
+            {
+                _combatantState = CombatantState.Normal;
+            }
+        }));
     }
 
     /// <summary>
@@ -82,10 +108,18 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void SetAsNoLongerPinning()
     {
-        if (_thumbState == ThumbState.Pinning)
+        _thumbMover.SetEnabled(false);
+
+        StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
         {
-            _thumbState = ThumbState.TryingToPin;
-        }
+            _animator.enabled = false;
+            _thumbMover.SetEnabled(true);
+
+            if (_thumbState == ThumbState.Pinning)
+            {
+                _thumbState = ThumbState.TryingToPin;
+            }
+        }));
     }
 
     private void HandlePinAttempting()
@@ -97,6 +131,18 @@ public class CombantantController : MonoBehaviour
             Debug.Log($"Player {_combatantType} is trying to pin while unable, taking {damage} damage.");
             TakeDamage(damage);
         }
+    }
+    
+    private IEnumerator PlayAnimationAndWait(string triggerName, Action onAnimationComplete = null)
+    {
+        _animator.enabled = true;
+        _animator.SetTrigger(triggerName);
+        
+        // Wait for the animation to finish
+        float duration = _animator.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(duration);
+
+        onAnimationComplete?.Invoke();
     }
 
     #endregion

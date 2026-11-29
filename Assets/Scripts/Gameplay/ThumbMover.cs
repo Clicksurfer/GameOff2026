@@ -14,7 +14,7 @@ public class ThumbMover : MonoBehaviour
     [SerializeField] private float _thumbMaxDistancePerFrame = 0.001f;
     [SerializeField] private float _thumbMaxDegreesPerFrame = 1f;
     
-    private bool _isEnabled = false;
+    private bool _isEnabled = true;
 
     private void FixedUpdate()
     {
@@ -34,7 +34,7 @@ public class ThumbMover : MonoBehaviour
     
     private void MoveThumb(Vector2 direction)
     {
-        if (_isEnabled)
+        if (!_isEnabled)
         {
             return;
         }
