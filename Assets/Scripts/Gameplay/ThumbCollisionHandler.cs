@@ -57,6 +57,7 @@ public class ThumbCollisionHandler
         // Swiping possible - perform attack
         target.TakeDamage(_clashingDamage);
         Debug.Log(potentialAttacker.name + " swiped " + target.name + " for " + _clashingDamage + " damage!");
+        AudioManager.Instance.PlayHitSound();
         return true;
     }
     

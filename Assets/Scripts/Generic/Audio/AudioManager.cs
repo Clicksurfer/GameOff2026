@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class AudioManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip SfxTimerTick;
     public AudioClip SfxMatchStart;
     public AudioClip[] SfxWhoosh;
+    [FormerlySerializedAs("HitWhoosh")] public AudioClip[] SfxHit;
     
     [Header("Music")]
     public AudioClip MusicBattle;
@@ -31,7 +33,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySfx(AudioClip clip, float volume = 1f, float pitch = 1f)
+    public void PlaySfx(AudioClip clip, float volume = 1f, bool randomPitch = false)
     {
         if (clip == null)
         {
@@ -49,6 +51,11 @@ public class AudioManager : MonoBehaviour
         
         audioSource.clip = clip;
         audioSource.volume = volume;
+        float pitch = 1f;
+        if (randomPitch)
+        {
+            pitch = Random.Range(0.95f, 1.05f);
+        }
         audioSource.pitch = pitch;
         audioSource.Play();
     }
@@ -74,7 +81,13 @@ public class AudioManager : MonoBehaviour
     public void PlayWhooshSound()
     {
         AudioClip whooshSfx = SfxWhoosh[Random.Range(0, SfxWhoosh.Length)];
-        PlaySfx(whooshSfx);
+        PlaySfx(whooshSfx, randomPitch: true);
+    }
+    
+    public void PlayHitSound()
+    {
+        AudioClip hitSfx = SfxHit[Random.Range(0, SfxHit.Length)];
+        PlaySfx(hitSfx, randomPitch: true);
     }
 
     private AudioSource GetAvailableAudioSource(AudioClip clip, params AudioSource[] audioSources)

@@ -180,6 +180,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: eb3792cdb0ad1fc4a86c7276dc748cd0, type: 3}
   - {fileID: 8300000, guid: 5418d784f5679914c8f47a9bc627c950, type: 3}
   - {fileID: 8300000, guid: 25c10a97560a63e40a4c7f0dfd3b367b, type: 3}
+  HitWhoosh:
+  - {fileID: 8300000, guid: 1a87733419aae984ba85d19c11d41505, type: 3}
+  - {fileID: 8300000, guid: a42a8efeb1916f14cbb422ce4c2532c8, type: 3}
+  - {fileID: 8300000, guid: f7626f7c1813d1048940276822bcefce, type: 3}
   MusicBattle: {fileID: 8300000, guid: 780196bf25c9c7449969c4843ab09f82, type: 3}
   _sfxAudioSources:
   - {fileID: 8172453379384445491}
