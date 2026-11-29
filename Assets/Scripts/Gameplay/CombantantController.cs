@@ -1,15 +1,23 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class CombantantController : MonoBehaviour
 {
     public event Action<CombatantType> OnInitialized;
     public event Action<CombatantType> OnDied;
+    public event Action<ThumbState> OnThumbStateChanged;
     
     [SerializeField] private HealthBarView _healthBarView;
     [SerializeField] private ThumbTipVelocityTracker _thumbTipVelocityTracker;
     [SerializeField] private DirectionGiver _directionGiver;
     [SerializeField] private ThumbMover _thumbMover;
+    
+    [Header("Animations")]
+    [SerializeField] private Animator _animator;
+    [SerializeField] private string _triggerStartPinning = "StartPinning";
+    [SerializeField] private string _triggerStartPinned = "StartPinned";
+    [SerializeField] private string _triggerEndPinning = "EndPin";
     
     // Initialization data
     private CombatantType _combatantType;
@@ -21,15 +29,20 @@ public class CombantantController : MonoBehaviour
     private float _currentHealth;
     private ThumbState _thumbState;
 
+    private void Start()
+    {
+        _animator.enabled = false;
+    }
+
     private void FixedUpdate()
     {
         // We determine the intention of the thumb based on the direction giver
-        var previousThumbState = _thumbState;
-        _thumbState = GetThumbState(_directionGiver.GetDirectionalVector());
+        var previousThumbState = ThumbState;
+        ThumbState = GetThumbState(_directionGiver.GetDirectionalVector());
 
-        if (previousThumbState != _thumbState)
+        if (previousThumbState != ThumbState)
         {
-            Debug.Log($"Player {_combatantType}: Thumb state changed from {previousThumbState} to {_thumbState}");
+            Debug.Log($"Player {_combatantType}: Thumb state changed from {previousThumbState} to {ThumbState}");
         }
         
         HandlePinAttempting();
@@ -56,7 +69,9 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void SetAsPinning()
     {
-        _thumbState = ThumbState.Pinning;
+        ThumbState = ThumbState.Pinning;
+        _animator.enabled = true;
+        _animator.SetTrigger(_triggerStartPinning);
     }
     
     /// <summary>
@@ -65,7 +80,9 @@ public class CombantantController : MonoBehaviour
     public void SetAsPinned()
     {
         _combatantState = CombatantState.Pinned;
-        _thumbMover.SetEnabled(true);
+        _animator.enabled = true;
+        _thumbMover.SetEnabled(false);
+        _animator.SetTrigger(_triggerStartPinned);
     }
     
     /// <summary>
@@ -73,8 +90,18 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void StopGettingPinned()
     {
-        _combatantState = CombatantState.Pinned;
         _thumbMover.SetEnabled(false);
+
+        StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
+        {
+            _thumbMover.SetEnabled(true);
+            _animator.enabled = false;
+            
+            if (_combatantState == CombatantState.Pinned)
+            {
+                _combatantState = CombatantState.Normal;
+            }
+        }));
     }
 
     /// <summary>
@@ -82,21 +109,41 @@ public class CombantantController : MonoBehaviour
     /// </summary>
     public void SetAsNoLongerPinning()
     {
-        if (_thumbState == ThumbState.Pinning)
+        _thumbMover.SetEnabled(false);
+
+        StartCoroutine(PlayAnimationAndWait(_triggerEndPinning, () =>
         {
-            _thumbState = ThumbState.TryingToPin;
-        }
+            _animator.enabled = false;
+            _thumbMover.SetEnabled(true);
+
+            if (ThumbState == ThumbState.Pinning)
+            {
+                ThumbState = ThumbState.TryingToPin;
+            }
+        }));
     }
 
     private void HandlePinAttempting()
     {
-        if (_combatantState == CombatantState.Normal && _thumbState == ThumbState.TryingToPin)
+        if (_combatantState == CombatantState.Normal && ThumbState == ThumbState.TryingToPin)
         {
             // Damage player for the straing of trying to pin while they can't
             float damage = _cantPinDamagePerSecond * Time.fixedDeltaTime;
             Debug.Log($"Player {_combatantType} is trying to pin while unable, taking {damage} damage.");
             TakeDamage(damage);
         }
+    }
+    
+    private IEnumerator PlayAnimationAndWait(string triggerName, Action onAnimationComplete = null)
+    {
+        _animator.enabled = true;
+        _animator.SetTrigger(triggerName);
+        
+        // Wait for the animation to finish
+        float duration = _animator.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(duration);
+
+        onAnimationComplete?.Invoke();
     }
 
     #endregion
@@ -152,7 +199,7 @@ public class CombantantController : MonoBehaviour
         
         if (forcefulVector && VectorUtilities.AreVectorsRoughlyInTheSameDirection(thumbVector, Vector2.up))
         {
-            if (_thumbState == ThumbState.Pinning)
+            if (ThumbState == ThumbState.Pinning)
             {
                 // Ongoing pin
                 return ThumbState.Pinning;
@@ -164,9 +211,17 @@ public class CombantantController : MonoBehaviour
         return ThumbState.Swiping;
     }
 
-    public ThumbState GetThumbState()
+    public ThumbState ThumbState
     {
-        return _thumbState;
+        get => _thumbState;
+        set
+        {
+            if (_thumbState != value)
+            {
+                _thumbState = value;
+                OnThumbStateChanged?.Invoke(_thumbState);
+            }
+        }
     }
     
     public CombatantState GetCombatantState()

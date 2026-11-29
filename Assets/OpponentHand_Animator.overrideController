@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: OpponentHand_Animator
+  m_Controller: {fileID: 9100000, guid: 39c8e42e07b2e3e45861cced89c8bd43, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: fe36faaaa2cb67046a1b7e9b62444b2f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 332b9d8d3de9daa4790605c02b390954, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 023efe481ebd0054d9711fa2e1c7f027, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6a36b6e7e828ccb4b9ec058616a7bd31, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d5b9250962a249141b709057750d9e07, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b90b7dfef18b66d4eb08200509cf1f77, type: 2}
